@@ -3,9 +3,24 @@ const cards = cardIds
   .map((cardId) => document.getElementById(cardId))
   .filter(Boolean);
 
+function openProfile(profilePage) {
+  window.location.href = profilePage;
+}
+
 cards.forEach((card) => {
-  card.addEventListener('click', () => {
-    cards.forEach((item) => item.classList.remove('border-primary'));
-    card.classList.add('border-primary');
+  const profilePage = card.dataset.profile;
+
+  const navigateToProfile = () => {
+    if (profilePage) {
+      openProfile(profilePage);
+    }
+  };
+
+  card.addEventListener('click', navigateToProfile);
+  card.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      navigateToProfile();
+    }
   });
 });

@@ -1,11 +1,14 @@
 :root {
   --ttw-space: 1rem;
   --ttw-ink: #24313f;
-  --ttw-accent: #0d6efd;
+  --ttw-accent: #e4572e;
+  --ttw-teal: #168a8a;
+  --ttw-paper: #fffaf2;
 }
 
 body {
   color: var(--ttw-ink);
+  background: var(--ttw-paper);
   font-family: system-ui, sans-serif;
 }
 
@@ -20,14 +23,36 @@ body {
 }
 
 .card {
-  border: 0;
+  border: 2px solid rgb(22 138 138 / 24%);
+  background: linear-gradient(145deg, #ffffff 0%, #eef9f5 100%);
+  cursor: pointer;
   box-shadow: 0 0.35rem 1rem rgb(36 49 63 / 12%);
-  transition: transform 160ms ease, box-shadow 160ms ease;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
 }
 
-.card:hover {
+.card:hover,
+.card:focus-visible {
+  border-color: var(--ttw-accent);
   box-shadow: 0 0.6rem 1.25rem rgb(36 49 63 / 18%);
   transform: translateY(-0.2rem);
+}
+
+.card-title {
+  color: var(--ttw-teal);
+}
+
+.profile-panel {
+  border-left: 0.5rem solid var(--ttw-accent);
+  background: #ffffff;
+  box-shadow: 0 0.6rem 1.5rem rgb(36 49 63 / 12%);
+}
+
+.eyebrow {
+  color: var(--ttw-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 main {
